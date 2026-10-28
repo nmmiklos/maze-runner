@@ -141,21 +141,6 @@ Port **gameplay rules and state records**, not the Three.js mesh tree or DOM. Re
 ## Validation & Known Limits
 
 **Checked:** module syntax, connectivity, collision sweeps, LOS consistency, objective counts/timing, extraction, decoy lifecycle, actor-state invariants and bounded audio graphs. Browser captures exercised WebGL rendering, actual pointer lock, movement and radar toggling without a boot error.
-
-See [QA_RESULTS.md](QA_RESULTS.md) for scope and manual tests. The temporary acceptance harness is not a committed automated test suite; no CI pipeline is claimed.
-
-- **Performance:** instancing, capped pixel ratio and throttled radar updates reduce overhead. 60 FPS is a target, not a measured guarantee.
-- **Collision:** structural walls and lift doors block actors; decorative props deliberately do not snag them.
-- **Lighting:** corridor lights do not cast individual shadows; the flashlight does.
-- **Audio:** audible mix, localization and comfort still need human listening. Spatial sound does not model diffraction through walls.
-- **Compatibility:** a full human escape run, real-GPU performance and cross-browser tests remain open. Screenshots used headless Chromium with software WebGL.
-
-## Build Notes & Attribution
-
-Built with **HTML5, CSS3, Three.js and Web Audio**. All shipped textures, meshes and sound effects are procedural. No stock models, external music, Google Flow clips or AI-generated screenshot artwork are included.
-
-Four delegated implementation packages: **25% GPT / 75% Gemini by package count**, plus coordinator integration and corrections. This is not a token, billing or elapsed-time ratio. See [MODEL_NOTES.md](MODEL_NOTES.md) for catalog models, assignments and audio-generation decisions.
-
 ---
 
 **REC / TAPE 09 / DO NOT FOLLOW THE FOOTSTEPS**
