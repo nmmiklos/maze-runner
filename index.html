@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maze Runner // Incident Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+    }
+  }
+  </script>
+  <script>
+    // Guard and surface boot/menu errors if they occur
+    window.addEventListener('error', function(event) {
+      var errEl = document.getElementById('boot-error');
+      if (errEl) {
+        errEl.textContent = 'BOOT / RUNTIME ERROR: ' + (event.message || event);
+        errEl.hidden = false;
+      }
+    });
+  </script>
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <!-- 3D Viewport Canvas -->
+  <canvas id="viewport"></canvas>
+
+  <!-- VHS Optical Scanline & CRT Screen Filter -->
+  <div class="vhs-scanlines" aria-hidden="true"></div>
+  <div class="vhs-vignette" aria-hidden="true"></div>
+
+  <!-- HUD In-Game Elements -->
+  <div id="hud-layer">
+    <!-- Top Bar: Clean REC Timestamp & Camera Info -->
+    <div class="hud-header">
+      <div id="timestamp">REC <span class="rec-dot">●</span> SP 00:00:00:00</div>
+
+    </div>
+
+    <!-- Objectives Panel (Top Right) -->
+    <div id="objectives"></div>
+
+    <!-- Center Reticle & Action Prompt -->
+    <div class="reticle-container">
+      <div id="reticle"></div>
+      <div id="prompt"></div>
+    </div>
+
+    <!-- Vital Stats Meters (Bottom Left) -->
+    <div class="vitals-panel">
+      <div class="vital-group">
+        <span class="vital-title">NOISE / dB</span>
+        <div class="meter-bar"><div id="noise-fill"></div></div>
+      </div>
+      <div class="vital-group">
+        <span class="vital-title">BATTERY / %</span>
+        <div class="meter-bar"><div id="battery-fill"></div></div>
+      </div>
+      <div class="vital-group">
+        <span class="vital-title">O2 / %</span>
+        <div class="meter-bar"><div id="oxygen-fill"></div></div>
+      </div>
+      <div class="vital-group">
+        <span class="vital-title">TIMERS / 2</span>
+        <div class="meter-bar"><div id="decoy-fill"></div></div>
+      </div>
+    </div>
+
+    <!-- Tactical Debug Radar & 3-Line Telemetry (Bottom Right, Default Visible) -->
+    <div id="debug">
+
+      <canvas id="radar" width="240" height="240"></canvas>
+      <div id="telemetry"></div>
+    </div>
+
+    <!-- Death Lens Crack Overlay & Glitch Static -->
+    <div id="lens-crack" hidden>
+      <svg class="crack-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+        <path d="M 500,500 L 180,80 M 500,500 L 820,140 M 500,500 L 920,600 M 500,500 L 140,780 M 500,500 L 520,960 M 500,500 L 30,380 M 500,500 L 940,400" stroke="#ffffff" stroke-width="2.5" fill="none" opacity="0.9" />
+        <path d="M 320,260 L 220,410 L 130,340 M 660,300 L 750,460 L 870,410 M 340,640 L 410,720 L 360,860 M 690,560 L 630,680 L 740,790" stroke="#ffffff" stroke-width="1.8" fill="none" opacity="0.75" />
+        <circle cx="500" cy="500" r="18" fill="none" stroke="#ffffff" stroke-width="2.5" />
+        <circle cx="500" cy="500" r="90" fill="none" stroke="#ffffff" stroke-dasharray="10 6" stroke-width="1.2" opacity="0.6" />
+      </svg>
+      <div class="static-flicker"></div>
+    </div>
+
+    <!-- Death Prompt Screen -->
+    <div id="death-prompt" hidden>
+      <div class="death-instruction">[R] REBOOT TAPE</div>
+    </div>
+
+    <!-- Victory Screen -->
+    <div id="victory" hidden>
+      <div class="victory-box">
+        <div class="victory-title">EVACUATION CONFIRMED</div>
+        <div class="victory-sub">SURVIVAL ACHIEVED // CASSETTE RECOVERED</div>
+        <div class="victory-desc">CONTAINMENT BREACH ARCHIVE LOGGED</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Menu / Start Screen (Main controls hidden property) -->
+  <div id="menu">
+    <div class="menu-window">
+      <div class="tape-label">
+        <span class="tape-type">MAGNETIC TAPE RECORDING</span>
+        <span class="tape-index">ARCHIVE 1996-09</span>
+      </div>
+      <h1 class="title">MAZE RUNNER</h1>
+      <p class="subtitle">DEEP CONTAINMENT FACILITY // HEADCAM RECOVERY</p>
+
+      <div class="controls-panel">
+        <div class="controls-header">OPERATOR CONTROLS</div>
+        <div class="controls-list">
+          <div class="ctrl-row"><span class="key-badge">W A S D</span><span>Locomotion</span></div>
+          <div class="ctrl-row"><span class="key-badge">SHIFT</span><span>Sprint</span></div>
+          <div class="ctrl-row"><span class="key-badge">CTRL</span><span>Crouch (Quiet)</span></div>
+          <div class="ctrl-row"><span class="key-badge">SPACE</span><span>Hold Breath</span></div>
+          <div class="ctrl-row"><span class="key-badge">E</span><span>Interact / Hold</span></div>
+          <div class="ctrl-row"><span class="key-badge">F</span><span>Flashlight Toggle</span></div>
+          <div class="ctrl-row"><span class="key-badge">HOLD R</span><span>Crank Dynamo (Loud)</span></div>
+          <div class="ctrl-row"><span class="key-badge">G</span><span>Deploy Decoy Pod</span></div>
+          <div class="ctrl-row"><span class="key-badge">TAB</span><span>Tactical Radar</span></div>
+        </div>
+      </div>
+
+      <p class="run-hint">Complete the assigned systems. Return to the lift. Survive the call.</p>
+      <button id="start-button" class="btn-primary">INITIALIZE FEED</button>
+    </div>
+  </div>
+
+  <!-- Pause Screen (Main controls hidden property) -->
+  <div id="pause" hidden>
+    <div class="pause-window">
+      <h2 class="pause-title">PAUSED</h2>
+      <p class="pause-sub">OPTICAL BUFFER HELD // PRESS RESUME</p>
+      <button id="resume-button" class="btn-primary">RESUME FEED</button>
+    </div>
+  </div>
+
+  <!-- Boot Error Banner (Main controls hidden property) -->
+  <div id="boot-error" hidden></div>
+</body>
+</html>
