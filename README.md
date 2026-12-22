@@ -1,10 +1,14 @@
 # SUBLEVEL / TAPE 09
 
+![Three.js 0.180.0](https://img.shields.io/badge/Three.js%200.180.0-000000?style=flat-square&logo=threedotjs&logoColor=white) ![Web Audio](https://img.shields.io/badge/Web%20Audio-455A64?style=flat-square) ![Node.js 20+](https://img.shields.io/badge/Node.js%2020%2B-339933?style=flat-square&logo=nodedotjs&logoColor=white) ![Desktop browser](https://img.shields.io/badge/Desktop%20browser-536471?style=flat-square)
+
 ### Keep the light low. Keep your breathing lower.
 
 A playable first-person **VHS analog-horror maze** beneath a decaying industrial facility. Restore the systems, mislead whatever is following you, and survive the freight elevator's final twenty seconds.
 
 **Three.js + Web Audio | Desktop browser | Procedural visuals & sound | No build step**
+
+[Quickstart](#quickstart) · [Footage](#captured-footage) · [Controls](#controls) · [Survival](#survive-the-sublevel) · [Architecture](#architecture--code-map)
 
 ![Live headcam footage inside the facility](docs/screenshots/gameplay.png)
 
